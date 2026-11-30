@@ -48,16 +48,16 @@ export const council = {
 export const principles = ['Charity', 'Unity', 'Fraternity', 'Patriotism'] as const;
 
 // The four principles are the Order's four degrees, in order. Numerals are
-// lowercase: in the blackletter display face the capitals I and V read as J
-// and U. Each `meaning` is a one-line summary shown on the principle's card.
+// capitals, set in the blackletter display face (council's choice). Each
+// `meaning` is a one-line summary shown on the principle's card.
 export const degrees = [
-  {numeral: 'i', principle: 'Charity', degree: 'First Degree',
+  {numeral: 'I', principle: 'Charity', degree: 'First Degree',
     meaning: 'Our faith in action: serving neighbors in need, in our parish and beyond.'},
-  {numeral: 'ii', principle: 'Unity', degree: 'Second Degree',
+  {numeral: 'II', principle: 'Unity', degree: 'Second Degree',
     meaning: 'Together we accomplish far more than any of us could alone.'},
-  {numeral: 'iii', principle: 'Fraternity', degree: 'Third Degree',
+  {numeral: 'III', principle: 'Fraternity', degree: 'Third Degree',
     meaning: 'Brother Knights stand by one another and by each other’s families.'},
-  {numeral: 'iv', principle: 'Patriotism', degree: 'Fourth Degree',
+  {numeral: 'IV', principle: 'Patriotism', degree: 'Fourth Degree',
     meaning: 'Faithful citizens who love God and country.'},
 ] as const;
 
