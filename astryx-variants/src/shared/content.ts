@@ -47,6 +47,19 @@ export const council = {
 
 export const principles = ['Charity', 'Unity', 'Fraternity', 'Patriotism'] as const;
 
+// The four principles are the Order's four degrees, in order. Each `meaning`
+// is a one-line summary shown on the principle's card.
+export const degrees = [
+  {principle: 'Charity', degree: 'First Degree',
+    meaning: 'Our faith in action: serving neighbors in need, in our parish and beyond.'},
+  {principle: 'Unity', degree: 'Second Degree',
+    meaning: 'Together we accomplish far more than any of us could alone.'},
+  {principle: 'Fraternity', degree: 'Third Degree',
+    meaning: 'Brother Knights stand by one another and by each other’s families.'},
+  {principle: 'Patriotism', degree: 'Fourth Degree',
+    meaning: 'Faithful citizens who love God and country.'},
+] as const;
+
 export const founder = {
   name: 'Blessed Michael McGivney',
   blurb:
