@@ -47,8 +47,7 @@ DNS at Namecheap (**Domain List → Manage → Advanced DNS**) — keep these as
 
 ## Contact form (Google Forms)
 
-The form sends answers to a Google Form owned by the council Gmail. Until it's connected,
-"Send message" opens the visitor's email app addressed to the council instead.
+The live Heritage contact form posts directly to the council-owned Google Form and displays Google’s actual confirmation page. All five public field identifiers are mapped in `src/shared/content.ts`. Visitors can also open the form directly or email the council. The council admin manages response notifications.
 
 1. Signed in as the council Gmail, create a Google Form with five **Short answer / Paragraph**
    questions: Name, Email, Phone, Topic, Message. Don't require sign-in or collect emails.

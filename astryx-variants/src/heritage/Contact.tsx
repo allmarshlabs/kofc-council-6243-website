@@ -43,6 +43,8 @@ export default function ContactPage({current}: PageProps) {
   const [topic, setTopic] = useState<string | null>(null);
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const {formId, fields} = contactForm.googleForm;
+  const formUrl = `https://docs.google.com/forms/d/e/${formId}`;
   const isPhone = useMediaQuery('(max-width: 640px)', false);
 
   const errors = submitted
@@ -51,22 +53,19 @@ export default function ContactPage({current}: PageProps) {
         email: !/^\S+@\S+\.\S+$/.test(email.trim())
           ? 'Enter an email address'
           : undefined,
+        topic: !topic ? 'Choose a topic' : undefined,
         message: !message.trim() ? 'Required' : undefined,
       }
     : {};
 
-  // Native POST to the form service (VStack as="form" doesn't type method /
-  // action, so they're set on the element just before the browser submits);
-  // blocked only while required fields are empty so the inline errors show.
-  const handleSubmit = (e: FormEvent<HTMLElement>) => {
-    const form = e.currentTarget as HTMLFormElement;
-    form.method = 'POST';
-    form.action = '#'; // preview only: the main site build uses Google Forms
-    form.noValidate = true;
+  // Native POST: let Google confirm acceptance instead of guessing from an
+  // opaque cross-origin fetch response. No contact details go in a URL.
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     setSubmitted(true);
     if (
       !fullName.trim() ||
       !/^\S+@\S+\.\S+$/.test(email.trim()) ||
+      !topic ||
       !message.trim()
     ) {
       e.preventDefault();
@@ -126,79 +125,87 @@ export default function ContactPage({current}: PageProps) {
               </VStack>
 
               <Card padding={isPhone ? 5 : 8}>
-                <VStack
-                  as="form"
-                  gap={4}
-                  onSubmit={handleSubmit}>
-                  <Text type="display-3" as="h2">
-                    Send a message
-                  </Text>
-                  <TextInput
-                    label="Full name"
-                    htmlName="name"
-                    autoComplete="name"
-                    value={fullName}
-                    onChange={setFullName}
-                    status={
-                      errors.fullName
-                        ? {type: 'error', message: errors.fullName}
-                        : undefined
-                    }
-                  />
-                  <Grid columns={{minWidth: 180}} gap={3}>
+                <form
+                  action={`${formUrl}/formResponse`}
+                  method="post"
+                  noValidate
+                  onSubmit={handleSubmit}
+                  aria-label="Send a message">
+                  <VStack gap={4}>
+                    <Text type="display-3" as="h2">
+                      Send a message
+                    </Text>
                     <TextInput
-                      label="Email"
-                      type="email"
-                      htmlName="email"
-                      autoComplete="email"
-                      value={email}
-                      onChange={setEmail}
+                      label="Full name"
+                      htmlName={fields.name}
+                      autoComplete="name"
+                      value={fullName}
+                      onChange={setFullName}
                       status={
-                        errors.email
-                          ? {type: 'error', message: errors.email}
+                        errors.fullName
+                          ? {type: 'error', message: errors.fullName}
                           : undefined
                       }
                     />
-                    <TextInput
-                      label="Phone"
-                      type="tel"
-                      htmlName="phone"
-                      autoComplete="tel"
-                      isOptional
-                      value={phone}
-                      onChange={setPhone}
+                    <Grid columns={{minWidth: 180}} gap={3}>
+                      <TextInput
+                        label="Email"
+                        type="email"
+                        htmlName={fields.email}
+                        autoComplete="email"
+                        value={email}
+                        onChange={setEmail}
+                        status={
+                          errors.email
+                            ? {type: 'error', message: errors.email}
+                            : undefined
+                        }
+                      />
+                      <TextInput
+                        label="Phone"
+                        type="tel"
+                        htmlName={fields.phone}
+                        autoComplete="tel"
+                        isOptional
+                        value={phone}
+                        onChange={setPhone}
+                      />
+                    </Grid>
+                    <Selector
+                      label="Topic"
+                      htmlName={fields.topic}
+                      options={[...contactForm.topics]}
+                      value={topic ?? undefined}
+                      onChange={setTopic}
+                      placeholder="What is this about?"
+                      status={errors.topic ? {type: 'error', message: errors.topic} : undefined}
                     />
-                  </Grid>
-                  <Selector
-                    label="Topic"
-                    htmlName="topic"
-                    options={[...contactForm.topics]}
-                    value={topic ?? undefined}
-                    onChange={setTopic}
-                    placeholder="What is this about?"
-                  />
-                  <TextArea
-                    label="Message"
-                    htmlName="message"
-                    rows={5}
-                    value={message}
-                    onChange={setMessage}
-                    status={
-                      errors.message
-                        ? {type: 'error', message: errors.message}
-                        : undefined
-                    }
-                  />
-                  {/* hAlign="stretch" = full-width button. */}
-                  <VStack hAlign="stretch">
-                    <Button
-                      label="Send message"
-                      variant="primary"
-                      type="submit"
-                      size="lg"
+                    <TextArea
+                      label="Message"
+                      htmlName={fields.message}
+                      rows={5}
+                      value={message}
+                      onChange={setMessage}
+                      status={
+                        errors.message
+                          ? {type: 'error', message: errors.message}
+                          : undefined
+                      }
                     />
+                    {/* hAlign="stretch" = full-width button. */}
+                    <VStack hAlign="stretch">
+                      <Button
+                        label="Send message"
+                        variant="primary"
+                        type="submit"
+                        size="lg"
+                      />
+                    </VStack>
+                    <Text type="supporting" color="secondary">
+                      Your message is sent to the council through Google Forms. Google will show a confirmation when it is received. If you have trouble, <Link href={`${formUrl}/viewform`}>open the contact form directly</Link> or <Link href={`mailto:${council.email}`}>email the council</Link>.
+                    </Text>
                   </VStack>
-                </VStack>
+                </form>
               </Card>
             </Grid>
 
