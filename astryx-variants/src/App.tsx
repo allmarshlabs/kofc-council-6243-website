@@ -4,9 +4,7 @@ import { themes } from './astryx-themes';
 import type { PageKey } from './shared/content';
 // The live site: the Heritage White design the council chose.
 import { site } from './heritage';
-// Heritage's typefaces (Fustat, and Manufacturing Consent for display text)
-// are loaded by the Gothic theme package's font stylesheet.
-import '@astryxdesign/theme-gothic/fonts.css';
+// Heritage's existing Gothic font faces are loaded by its theme font stylesheet.
 
 // Hash routing (#/join) works on GitHub Pages with no server rewrites.
 export type NavigateFn = (page: PageKey) => void;

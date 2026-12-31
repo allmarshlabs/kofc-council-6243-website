@@ -111,24 +111,18 @@ export const contacts = [
   { role: 'Ladies Auxiliary President', name: 'Diana Salmon', phone: '917-578-2114', tel: '+19175782114', email: 'dcpeluso@gmail.com' },
 ];
 
-// Contact form → Google Form owned by the council's Gmail.
-// GitHub Pages can't receive submissions, so the site posts each message to
-// the Google Form's response endpoint; answers land in the form's Sheet and
-// Google emails the council. Until `formId` is filled in, the site falls back
-// to opening the visitor's email app addressed to the council.
-//
-// To connect: in the Google Form, ⋮ → "Get pre-filled link", type a value in
-// every question, copy the link. formId is the long id after /forms/d/e/, and
-// each entry.NNNN in the link maps to a question below.
+// Contact form owned by the council's Gmail. The live Heritage site posts
+// directly to Google Forms so Google displays its actual response confirmation.
+// The public form ID and question identifiers are not credentials.
 export const contactForm = {
   googleForm: {
-    formId: '', // e.g. '1FAIpQLSe...'
+    formId: '1FAIpQLSfNf5CVi4bFGkQpkJezmhysOhRoVF0zER6mVCW9rqsguHjkGA',
     fields: {
-      name: '', // e.g. 'entry.123456789'
-      email: '',
-      phone: '',
-      topic: '',
-      message: '',
+      name: 'entry.106195570',
+      email: 'entry.1497148969',
+      phone: 'entry.1315441223',
+      topic: 'entry.1474877316',
+      message: 'entry.108830052',
     },
   },
   topics: ['Joining the Knights', 'Ladies Auxiliary', 'Volunteering', 'Council events', 'Something else'],
